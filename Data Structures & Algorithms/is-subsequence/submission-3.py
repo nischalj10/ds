@@ -1,0 +1,23 @@
+class Solution:
+    def isSubsequence(self, s: str, t: str) -> bool:
+
+        if s == t:
+            return True
+        elif len(s) > len(t):
+            return False
+        else:
+            # loop through s - if we find the element add it to found. 
+            start = 0
+            found = ""
+            for i in range(len(s)):  
+                print(f"si = {s[i]}")
+                for j in range(start, len(t)):
+                    if s[i] == t[j]:
+                        found = found + t[j]
+                        start = j
+                        break
+             
+            print(f"found = {found}")
+            
+            return found == s
+        
